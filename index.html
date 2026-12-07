@@ -4,320 +4,628 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ultimate Comfort 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box;font-family:"Poppins",sans-serif;}
+/* ---------- Theme tokens ---------- */
+:root{
+  --bg: linear-gradient(135deg,#ffd6e8,#ffeaf4,#f3e8ff);
+  --card:#ffffff;
+  --soft:#fff3f8;
+  --text:#4a3a44;
+  --muted:#7d6a75;
+  --accent:#ff2e88;
+  --accent-2:#ff5fa2;
+  --border:#f6d3e3;
+  --shadow:0 20px 45px rgba(255,46,136,.12);
+  --rain:rgba(174,194,224,.45);
+}
+body.night{
+  --bg: linear-gradient(135deg,#1b1a2e,#2b2b4a);
+  --card:#2b2a48;
+  --soft:#35345a;
+  --text:#f4eaf2;
+  --muted:#c3b5c9;
+  --border:#45436e;
+  --shadow:0 20px 45px rgba(0,0,0,.35);
+  --rain:rgba(200,210,255,.25);
+}
 
+/* ---------- Base ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-  margin:0;
+  font-family:"Poppins",system-ui,sans-serif;
   min-height:100vh;
+  background:var(--bg);
+  background-attachment:fixed;
+  color:var(--text);
   display:flex;
-  align-items:center;
   justify-content:center;
-  background:linear-gradient(135deg,#ffd6e8,#ffeaf4,#f3e8ff);
-  transition:0.6s ease;
-  overflow:hidden;
-  position:relative;
+  padding:28px 16px 48px;
+  transition:background .6s ease,color .4s ease;
 }
+#rainCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 
-/* 🌧 Rain Canvas */
-#rainCanvas{
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  height:100%;
-  pointer-events:none;
-  z-index:0;
-}
+.app{width:100%;max-width:480px;position:relative;z-index:1;display:grid;gap:16px}
 
 .card{
-  background:white;
-  width:95%;
-  max-width:460px;
-  padding:25px;
-  border-radius:25px;
-  box-shadow:0 20px 40px rgba(0,0,0,0.1);
-  text-align:center;
-  position:relative;
-  z-index:2;
+  background:var(--card);
+  border-radius:24px;
+  padding:22px;
+  box-shadow:var(--shadow);
+  transition:background .4s ease;
 }
+.card h2{font-size:16px;color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+p{color:var(--muted);font-size:14px;line-height:1.65}
 
-h1{color:#ff4d88;}
-p{color:#555;font-size:14px;line-height:1.6;}
+/* ---------- Hero ---------- */
+.hero{text-align:center}
+.hero h1{color:var(--accent);font-size:26px;margin-bottom:4px}
+.icons{font-size:52px;display:flex;justify-content:center;gap:14px;margin:10px 0}
+.teddy{animation:float 2s ease-in-out infinite alternate}
+.heat{animation:glow 1.5s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-7px)}}
+@keyframes glow{from{filter:drop-shadow(0 0 4px #ff9ecb)}to{filter:drop-shadow(0 0 14px #ff2e88)}}
 
-/* 💗 Emotional Line Styling */
-.special-message{
-  margin-top:15px;
-  padding:15px;
+.message{
+  margin-top:16px;
+  padding:16px;
   border-radius:18px;
-  background:linear-gradient(135deg,#ffe3f0,#fff5fa);
-  font-weight:600;
-  color:#ff2e88;
-  opacity:0;
-  transform:translateY(20px);
-  animation:fadeLove 2s ease forwards;
-  animation-delay:1s;
-  box-shadow:0 0 15px rgba(255,94,162,0.3);
+  background:var(--soft);
+  border:1px solid var(--border);
+  color:var(--accent);
+  font-weight:500;
+  font-size:15px;
+  line-height:1.7;
+  min-height:96px;
+  display:flex;align-items:center;justify-content:center;
+  animation:fadeIn .8s ease;
 }
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-@keyframes fadeLove{
-  to{
-    opacity:1;
-    transform:translateY(0);
-  }
-}
-
-.teddy{
-  font-size:60px;
-  animation:float 2s infinite alternate;
-}
-
-@keyframes float{
-  from{transform:translateY(0);}
-  to{transform:translateY(-6px);}
-}
-
-.heat{
-  font-size:55px;
-  animation:heatGlow 1.5s infinite alternate;
-}
-
-@keyframes heatGlow{
-  from{text-shadow:0 0 10px #ff9ecb;}
-  to{text-shadow:0 0 30px #ff2e88;}
-}
-
-/* Night Mode */
-.night{
-  background:linear-gradient(135deg,#1e1e2f,#2b2b4a);
-  color:white;
-}
-
-.night .card{
-  background:#2f2f50;
-  color:white;
-}
-
-.sparkle{
-  position:fixed;
-  animation:floatUp 3s linear forwards;
-}
-
-@keyframes floatUp{
-  0%{transform:translateY(0);opacity:1;}
-  100%{transform:translateY(-110vh);opacity:0;}
-}
-
-.hug{
-  position:fixed;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%) scale(0);
-  font-size:100px;
-  animation:hugPop 1s ease forwards;
-}
-
-@keyframes hugPop{
-  0%{transform:translate(-50%,-50%) scale(0);}
-  60%{transform:translate(-50%,-50%) scale(1.3);}
-  100%{transform:translate(-50%,-50%) scale(1);}
-}
-
-.choco{
-  position:fixed;
-  font-size:50px;
-  animation:floatUp 3s linear forwards;
-}
-
+/* ---------- Controls ---------- */
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 button{
-  margin-top:8px;
-  padding:10px 15px;
-  border:none;
-  border-radius:40px;
-  background:linear-gradient(45deg,#ff5fa2,#ff2e88);
-  color:white;
-  cursor:pointer;
-  font-weight:600;
+  font:inherit;font-size:13px;font-weight:600;
+  padding:10px 16px;border:none;border-radius:40px;
+  background:linear-gradient(45deg,var(--accent-2),var(--accent));
+  color:#fff;cursor:pointer;
+  transition:transform .15s ease,box-shadow .15s ease;
 }
-
-button:hover{transform:scale(1.05);}
+button:hover{transform:scale(1.05);box-shadow:0 6px 16px rgba(255,46,136,.3)}
+button.ghost{background:var(--soft);color:var(--accent);border:1px solid var(--border)}
+button.active{outline:2px solid var(--accent);outline-offset:2px}
 
 input,select{
-  margin-top:6px;
-  padding:6px;
-  border-radius:8px;
-  border:1px solid #ddd;
+  font:inherit;font-size:14px;color:var(--text);
+  background:var(--soft);
+  padding:9px 12px;border-radius:12px;border:1px solid var(--border);
+  flex:1;min-width:0;
+}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
+.field{flex:1;min-width:140px}
+
+/* ---------- Mood chips ---------- */
+.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.mood{
+  background:var(--soft);border:1px solid var(--border);color:var(--text);
+  padding:8px 2px;border-radius:14px;font-size:11px;font-weight:500;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.mood span{font-size:22px}
+.mood:hover{box-shadow:none}
+
+/* ---------- Cycle ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stat{background:var(--soft);border-radius:14px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:18px;color:var(--accent)}
+.stat small{font-size:11px;color:var(--muted)}
+.phase{margin-top:10px;font-size:13px}
+
+/* ---------- Tips ---------- */
+.tips{display:grid;gap:8px}
+details{background:var(--soft);border-radius:14px;padding:10px 14px;border:1px solid var(--border)}
+summary{cursor:pointer;font-weight:600;font-size:14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{margin-top:6px}
+.warn{border-color:#ffb3b3}
+
+/* ---------- Water ---------- */
+.glasses{display:flex;gap:2px;justify-content:center;flex-wrap:wrap}
+.glass{font-size:24px;cursor:pointer;opacity:.3;transition:opacity .2s,transform .2s;background:none;padding:2px}
+.glass.full{opacity:1}
+.glass:hover{transform:scale(1.15);box-shadow:none}
+
+/* ---------- Breathing ---------- */
+.breath-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.breath{
+  width:110px;height:110px;border-radius:50%;
+  background:radial-gradient(circle,var(--accent-2),var(--accent));
+  opacity:.85;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:600;font-size:14px;
+  transform:scale(.6);transition:transform 4s ease-in-out;
+}
+
+/* ---------- Effects ---------- */
+.floaty{position:fixed;bottom:-60px;font-size:42px;pointer-events:none;z-index:50;animation:floatUp 3.2s linear forwards}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.hug{
+  position:fixed;top:50%;left:50%;font-size:110px;z-index:60;pointer-events:none;
+  animation:hugPop 1.6s ease forwards;
+}
+@keyframes hugPop{
+  0%{transform:translate(-50%,-50%) scale(0)}
+  35%{transform:translate(-50%,-50%) scale(1.3)}
+  55%{transform:translate(-50%,-50%) scale(1)}
+  100%{transform:translate(-50%,-50%) scale(1);opacity:0}
+}
+.footer{text-align:center;font-size:12px;color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 
 <body>
-
 <canvas id="rainCanvas"></canvas>
 
-<audio id="calmMusic" loop>
-  <source src="calm.mp3" type="audio/mpeg">
-</audio>
+<main class="app">
 
-<div class="card">
-  <h1 id="greeting">Hey You 💗</h1>
+  <!-- 💗 Hero + special message -->
+  <section class="card hero">
+    <h1 id="greeting">Hey Beautiful 💗</h1>
+    <p>You deserve warmth, comfort, and extra love today.</p>
+    <div class="icons"><span class="teddy">🧸</span><span class="heat">🔥</span></div>
 
-  <div class="teddy">🧸</div>
-  <div class="heat">🔥</div>
+    <div class="message" id="message"></div>
 
-  <p>You deserve warmth, comfort, and extra love today.</p>
+    <div class="row">
+      <input id="nameInput" type="text" placeholder="Enter your name">
+      <button id="nameBtn">Personalize 💖</button>
+    </div>
+    <div class="row">
+      <button class="ghost" id="newMsgBtn">💌 New Message</button>
+      <button class="ghost" id="nightBtn">🌙 Night Mode</button>
+      <button class="ghost" id="soundBtn">🌧 Rain Sound</button>
+    </div>
+    <div class="row">
+      <button id="hugBtn">🤗 Hug</button>
+      <button id="chocoBtn">🍫 Chocolate</button>
+      <button id="flowerBtn">🌸 Flowers</button>
+    </div>
+  </section>
 
-  <!-- 💗 YOUR EMOTIONAL MESSAGE -->
-  <p class="special-message">
-    Mera bchha thk ho jaoge ap 💗 Allah aram dega apko nanha liliput.
-    Bht dua krta hu In Sha Allah jisse apko sukoon milega wo krunga.
-    Preshan mt hoiye aram ho jyegaa hai na apka Abss apke sth, trust me.
-    Mera betu thk ho jaoge aap 🤲💞
-  </p>
+  <!-- 🌈 Mood -->
+  <section class="card">
+    <h2>🌈 How are you feeling?</h2>
+    <div class="moods" id="moods"></div>
+    <p id="moodTip" style="margin-top:12px"></p>
+  </section>
 
-  <input type="text" id="nameInput" placeholder="Enter your name">
-  <button onclick="setName()">Personalize 💖</button>
-
-  <br>
-  <button onclick="toggleNight()">🌙 Night Mode</button>
-  <button onclick="startComfort()">✨ Comfort Mode</button>
-  <button onclick="virtualHug()">🤗 Hug</button>
-  <button onclick="chocolate()">🍫 Chocolate</button>
-
-  <div style="margin-top:10px;">
-    <input type="date" id="periodDate">
-    <button onclick="saveDate()">📅 Save Period Start</button>
+  <!-- 📅 Cycle tracker -->
+  <section class="card">
+    <h2>📅 Cycle Tracker</h2>
+    <div class="row" style="margin-top:0">
+      <div class="field">
+        <label for="periodDate">Period started on</label>
+        <input type="date" id="periodDate" style="width:100%">
+      </div>
+      <div class="field">
+        <label for="cycleLength">Usual cycle length (days)</label>
+        <input type="number" id="cycleLength" min="20" max="45" value="28" style="width:100%">
+      </div>
+    </div>
+    <div class="row"><button id="saveBtn">Save 💾</button></div>
     <div id="cycleInfo"></div>
-  </div>
+  </section>
 
-  <div style="margin-top:10px;">
-    <select id="mood">
-      <option value="">Select Mood 🌈</option>
-      <option>😣 Crampy</option>
-      <option>😴 Tired</option>
-      <option>😭 Emotional</option>
-      <option>😌 Okay</option>
-      <option>😊 Happy</option>
-    </select>
-    <div id="moodDisplay"></div>
-  </div>
+  <!-- 💧 Water -->
+  <section class="card">
+    <h2>💧 Water Today</h2>
+    <p style="margin-bottom:10px">Tap a glass each time you drink. Water helps with bloating and headaches.</p>
+    <div class="glasses" id="glasses"></div>
+    <p id="waterText" style="text-align:center;margin-top:8px"></p>
+  </section>
 
-</div>
+  <!-- 🌬 Breathing -->
+  <section class="card">
+    <h2>🌬 Breathe With Me</h2>
+    <p style="margin-bottom:14px">Slow breathing relaxes your muscles and can ease cramps and stress.</p>
+    <div class="breath-wrap">
+      <div class="breath" id="breath">Ready?</div>
+      <button id="breathBtn">Start 🌸</button>
+    </div>
+  </section>
+
+  <!-- 🩷 Relief tips -->
+  <section class="card">
+    <h2>🩷 Period Relief Tips</h2>
+    <div class="tips">
+      <details><summary>🔥 Heat for cramps</summary>
+        <p>A hot water bottle or heating pad on your lower belly or back relaxes the muscles. A warm shower or bath helps too.</p></details>
+      <details><summary>☕ Warm drinks</summary>
+        <p>Ginger tea, chamomile, haldi doodh or plain warm water can soothe cramps and nausea. Go easy on coffee and cold fizzy drinks.</p></details>
+      <details><summary>🍌 Comfort foods that help</summary>
+        <p>Bananas, dark chocolate, nuts, dates, spinach and curd give you magnesium, iron and potassium. Small, frequent meals keep your energy steady.</p></details>
+      <details><summary>🧘‍♀️ Gentle stretches</summary>
+        <p>Try child's pose, knees-to-chest, cat–cow or a slow walk. Gentle movement increases blood flow and can reduce pain.</p></details>
+      <details><summary>😴 Rest without guilt</summary>
+        <p>Your body is working hard. Sleep on your side with knees curled (fetal position) — it takes pressure off your belly.</p></details>
+      <details><summary>🩹 Pain relief medicine</summary>
+        <p>Over-the-counter pain relievers can help. Read the label and follow its dose, and ask a doctor or pharmacist if you're unsure what's safe for you.</p></details>
+      <details class="warn"><summary>⚠️ When to see a doctor</summary>
+        <p>Please see a doctor if you soak through a pad every hour for several hours, pain is so bad you can't do daily things, your period lasts more than 7 days, you feel dizzy or faint, or your cycle suddenly changes a lot. You never have to "just bear it".</p></details>
+    </div>
+  </section>
+
+  <p class="footer">Made with love, for every girl who needs a little comfort today 💞</p>
+</main>
 
 <script>
-const calm=document.getElementById("calmMusic");
-const greeting=document.getElementById("greeting");
-const cycleInfo=document.getElementById("cycleInfo");
-const moodDisplay=document.getElementById("moodDisplay");
+/* =========================================================
+   Helpers
+   ========================================================= */
+const $ = id => document.getElementById(id);
 
-/* 🌧 Rain Animation */
-const canvas=document.getElementById("rainCanvas");
-const ctx=canvas.getContext("2d");
-canvas.width=window.innerWidth;
-canvas.height=window.innerHeight;
+const store = {
+  get(key, fallback = null){
+    try { const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); }
+    catch { return fallback; }
+  },
+  set(key, value){
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+  }
+};
 
-let rainDrops=[];
-for(let i=0;i<200;i++){
-  rainDrops.push({
-    x:Math.random()*canvas.width,
-    y:Math.random()*canvas.height,
-    length:Math.random()*20+10,
-    speed:Math.random()*4+4
-  });
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+let userName = store.get("name", "");
+
+/* =========================================================
+   Special messages 💌 — written for every girl
+   {name} is replaced with her name (or "beautiful")
+   ========================================================= */
+const MESSAGES = [
+  "{name}, you are so much stronger than you know — and you're still allowed to rest today 🌸",
+  "Tum theek ho jaogi, {name} 💗 Ye dard thodi der ka hai, par tumhari himmat hamesha ki hai 💪",
+  "It's okay to be moody, tired and in pain. You are still loved exactly the same 🫶",
+  "Blanket, hot water bottle, your favourite show — today is a soft day, {name} 🧸",
+  "Your body is doing something amazing. Be gentle with her, she's on your side 💕",
+  "Chocolate khao, aaram karo, aur khud ko bilkul guilty mat feel karna 🍫",
+  "{name}, you don't have to be productive today. Just breathe. That's enough ✨",
+  "Har mahine itna sab sehke bhi muskurana — sach mein tum superhero ho 🦸‍♀️💗",
+  "Sending the warmest virtual hug in the world to you, {name} 🤗",
+  "Cry if you need to, laugh if you can, sleep as much as you want. All of it is okay 🌙",
+  "Tum akeli nahi ho, {name}. Duniya ki har ladki samajhti hai tum kya feel kar rahi ho 💞",
+  "A little pain doesn't make you weak. It shows how much you carry so gracefully 🌷",
+  "{name}, the cramps will pass. Your sparkle won't ✨",
+  "Pani piyo, aaram karo, aur yaad rakho — you are loved more than you know 💧💗",
+  "Even on the hardest days, you're doing beautifully, {name} 🌺",
+  "Kal ka din aaj se behtar hoga. Bas thoda sa aur, {name} 🌈",
+  "Periods are not dirty, not shameful, not a weakness. They're a sign your body is healthy 🩷",
+  "You're allowed to say 'I need rest today' — and that's a strong thing to say, {name} 🌿",
+  "Garam chai, garam blanket aur thoda sa pyaar — aaj ka plan bas itna hi hai ☕💗",
+  "{name}, you deserve the same kindness you always give everyone else 💐",
+  "Mood swings? Totally normal. You're not 'too much' — you're human 💕",
+  "Khud se pyaar karo, {name}. Tumhara jism aaj bahut mehnat kar raha hai 🫶",
+  "Every girl in the world is cheering for you today. You've got this 💪🌸",
+  "You are not alone in this pain — and you never have to hide it 🤍",
+  "Thoda sa aaram, thodi si chocolate, aur ek badi si smile — you're doing great, {name} 😊",
+  "Bloated, crampy, emotional — and still absolutely beautiful 🌷",
+  "Dua hai ki tumhe jaldi sukoon mile, {name} 🤲 Aaram karo, sab theek ho jayega 💞",
+  "Your feelings today are valid. All of them. Every single one 💗",
+  "Soft music, warm socks, deep breaths. Take care of yourself like you'd take care of your best friend 🧦🎶",
+  "{name}, you are brave, you are strong, and you are so very loved 💖"
+];
+
+const MOODS = {
+  crampy:    { emoji:"😣", label:"Crampy",
+    msg:"Oh no {name} 😣 Grab a hot water bottle, curl up, and sip something warm. The pain will ease soon 💗",
+    tip:"Try heat on your lower belly + knees-to-chest stretch for 5 minutes." },
+  tired:     { emoji:"😴", label:"Tired",
+    msg:"Feeling sleepy? 😴 Your body is working overtime. Nap without guilt, {name} — you've earned it 🧸",
+    tip:"Iron-rich food (dates, spinach, jaggery) and a short nap can bring energy back." },
+  emotional: { emoji:"😭", label:"Emotional",
+    msg:"Aww {name} 🥺 It's just hormones being loud. Your feelings are valid and you are so, so loved 💞",
+    tip:"Do the breathing exercise below, or talk to someone you trust." },
+  okay:      { emoji:"😌", label:"Okay",
+    msg:"Okay is good, {name} 😌 Keep going gently — one cozy moment at a time 🌸",
+    tip:"Keep sipping water and snack on something nourishing." },
+  happy:     { emoji:"😊", label:"Happy",
+    msg:"Yay! Your smile makes everything better, {name} 😊✨ Keep shining!",
+    tip:"Light movement like a walk or dancing can keep the good mood going." }
+};
+
+function personalize(text){
+  return text.replaceAll("{name}", userName || "beautiful");
+}
+
+function showMessage(text){
+  const box = $("message");
+  box.style.animation = "none";
+  void box.offsetWidth;            // restart fade-in animation
+  box.style.animation = "";
+  box.textContent = personalize(text);
+}
+
+/* =========================================================
+   Greeting / name
+   ========================================================= */
+function updateGreeting(){
+  $("greeting").textContent = userName ? `Hey ${userName} 💗` : "Hey Beautiful 💗";
+}
+
+$("nameBtn").addEventListener("click", () => {
+  const name = $("nameInput").value.trim();
+  if (!name) return;
+  userName = name;
+  store.set("name", name);
+  updateGreeting();
+  showMessage(pick(MESSAGES));
+});
+$("nameInput").addEventListener("keydown", e => { if (e.key === "Enter") $("nameBtn").click(); });
+$("newMsgBtn").addEventListener("click", () => showMessage(pick(MESSAGES)));
+
+/* =========================================================
+   Night mode
+   ========================================================= */
+function setNight(on){
+  document.body.classList.toggle("night", on);
+  $("nightBtn").textContent = on ? "☀️ Day Mode" : "🌙 Night Mode";
+  store.set("night", on);
+}
+$("nightBtn").addEventListener("click", () => setNight(!document.body.classList.contains("night")));
+
+/* =========================================================
+   Rain animation 🌧
+   ========================================================= */
+const canvas = $("rainCanvas");
+const ctx = canvas.getContext("2d");
+let drops = [];
+
+function resizeCanvas(){
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+  drops = Array.from({ length: Math.min(180, innerWidth / 5) }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    len: Math.random() * 18 + 10,
+    speed: Math.random() * 4 + 4
+  }));
 }
 
 function drawRain(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  ctx.strokeStyle="rgba(174,194,224,0.5)";
-  ctx.lineWidth=1;
-  ctx.lineCap="round";
-
-  for(let drop of rainDrops){
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = getComputedStyle(document.body).getPropertyValue("--rain");
+  ctx.lineWidth = 1;
+  ctx.lineCap = "round";
+  for (const d of drops){
     ctx.beginPath();
-    ctx.moveTo(drop.x,drop.y);
-    ctx.lineTo(drop.x,drop.y+drop.length);
+    ctx.moveTo(d.x, d.y);
+    ctx.lineTo(d.x, d.y + d.len);
     ctx.stroke();
-
-    drop.y+=drop.speed;
-    if(drop.y>canvas.height){
-      drop.y=-20;
-      drop.x=Math.random()*canvas.width;
-    }
+    d.y += d.speed;
+    if (d.y > canvas.height){ d.y = -20; d.x = Math.random() * canvas.width; }
   }
   requestAnimationFrame(drawRain);
 }
+addEventListener("resize", resizeCanvas);
+resizeCanvas();
 drawRain();
 
-/* Features */
-function setName(){
-  const name=document.getElementById("nameInput").value;
-  if(name) greeting.textContent="Hey "+name+" 💗";
+/* =========================================================
+   Rain sound (generated — no mp3 file needed) 🎧
+   ========================================================= */
+let audioCtx = null, rainNode = null;
+
+function createRainSound(){
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const size = audioCtx.sampleRate * 2;
+  const buffer = audioCtx.createBuffer(1, size, audioCtx.sampleRate);
+  const data = buffer.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < size; i++){            // soft "brown" noise = gentle rain
+    const white = Math.random() * 2 - 1;
+    last = (last + 0.02 * white) / 1.02;
+    data[i] = last * 3.5;
+  }
+  const src = audioCtx.createBufferSource();
+  src.buffer = buffer;
+  src.loop = true;
+  const gain = audioCtx.createGain();
+  gain.gain.value = 0.4;
+  src.connect(gain).connect(audioCtx.destination);
+  src.start();
+  rainNode = src;
 }
 
-function toggleNight(){
-  document.body.classList.toggle("night");
-}
-
-function startComfort(){
-  calm.volume=0.5;
-  calm.play();
-}
-
-function virtualHug(){
-
-  const hug = document.createElement("div");
-
-  hug.style.position = "fixed";
-  hug.style.top = "50%";
-  hug.style.left = "50%";
-  hug.style.transform = "translate(-50%, -50%) scale(0)";
-  hug.style.fontSize = "110px";
-  hug.style.zIndex = "9999";
-  hug.style.transition = "0.6s ease";
-  hug.innerHTML = "🤗";
-
-  document.body.appendChild(hug);
-
-  // animate pop
+$("soundBtn").addEventListener("click", () => {
+  if (!audioCtx) createRainSound();
+  else if (audioCtx.state === "running") audioCtx.suspend();
+  else audioCtx.resume();
   setTimeout(() => {
-    hug.style.transform = "translate(-50%, -50%) scale(1.3)";
-  }, 50);
+    $("soundBtn").textContent = audioCtx.state === "running" ? "🔇 Stop Sound" : "🌧 Rain Sound";
+  }, 100);
+});
 
-  setTimeout(() => {
-    hug.style.transform = "translate(-50%, -50%) scale(1)";
-  }, 400);
-
-  setTimeout(() => {
-    hug.remove();
-  }, 1500);
-}
-
-function chocolate(){
-  for(let i=0;i<8;i++){
-    const ch=document.createElement("div");
-    ch.className="choco";
-    ch.innerHTML="🍫";
-    ch.style.left=Math.random()*100+"vw";
-    ch.style.bottom="0";
-    document.body.appendChild(ch);
-    setTimeout(()=>ch.remove(),3000);
+/* =========================================================
+   Hug / chocolate / flowers
+   ========================================================= */
+function burst(emojis, count = 10){
+  for (let i = 0; i < count; i++){
+    const el = document.createElement("div");
+    el.className = "floaty";
+    el.textContent = pick(emojis);
+    el.style.left = Math.random() * 95 + "vw";
+    el.style.animationDelay = Math.random() * 0.6 + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 4000);
   }
 }
 
-function saveDate(){
-  const date=document.getElementById("periodDate").value;
-  if(!date)return;
-  const start=new Date(date);
-  const today=new Date();
-  const diff=Math.floor((today-start)/(1000*60*60*24));
-  cycleInfo.textContent="You are on cycle day: "+(diff+1);
+$("hugBtn").addEventListener("click", () => {
+  const hug = document.createElement("div");
+  hug.className = "hug";
+  hug.textContent = "🤗";
+  document.body.appendChild(hug);
+  setTimeout(() => hug.remove(), 1700);
+  showMessage("Tight hug for you, {name} 🤗 You are never alone 💗");
+});
+$("chocoBtn").addEventListener("click", () => burst(["🍫", "🍫", "🍬", "🧁"]));
+$("flowerBtn").addEventListener("click", () => burst(["🌸", "🌷", "🌺", "💐", "💗"]));
+
+/* =========================================================
+   Mood selector
+   ========================================================= */
+const moodWrap = $("moods");
+Object.entries(MOODS).forEach(([key, m]) => {
+  const btn = document.createElement("button");
+  btn.className = "mood";
+  btn.dataset.mood = key;
+  btn.innerHTML = `<span>${m.emoji}</span>${m.label}`;
+  btn.addEventListener("click", () => selectMood(key));
+  moodWrap.appendChild(btn);
+});
+
+function selectMood(key){
+  const m = MOODS[key];
+  document.querySelectorAll(".mood").forEach(b => b.classList.toggle("active", b.dataset.mood === key));
+  showMessage(m.msg);
+  $("moodTip").textContent = "💡 " + m.tip;
+  if (key === "crampy" || key === "emotional") burst(["💗", "🧸", "🌸"], 6);
 }
 
-document.getElementById("mood").addEventListener("change",function(){
-  moodDisplay.textContent="Current mood: "+this.value+" 💗";
-});
-</script>
+/* =========================================================
+   Cycle tracker 📅
+   ========================================================= */
+const DAY = 86400000;
+const fmt = d => d.toLocaleDateString(undefined, { day:"numeric", month:"short" });
 
+function getPhase(day, length){
+  if (day <= 5)              return "🩸 Period phase — rest, warmth and iron-rich food help most.";
+  if (day <= length - 16)    return "🌱 Follicular phase — energy usually rises. Great time for movement!";
+  if (day <= length - 12)    return "✨ Ovulation window — you may feel more confident and social.";
+  return "🌙 Luteal phase — PMS can show up. Be extra gentle with yourself.";
+}
+
+function renderCycle(){
+  const start = store.get("periodStart");
+  const length = store.get("cycleLength", 28);
+  if (!start){ $("cycleInfo").innerHTML = ""; return; }
+
+  const startDate = new Date(start + "T00:00:00");
+  const today = new Date(); today.setHours(0,0,0,0);
+  const diff = Math.floor((today - startDate) / DAY);
+
+  if (diff < 0){
+    $("cycleInfo").innerHTML = `<p class="phase">That date is in the future — please pick the day your period started 💗</p>`;
+    return;
+  }
+
+  const cycleDay = (diff % length) + 1;
+  const next = new Date(startDate.getTime() + (Math.floor(diff / length) + 1) * length * DAY);
+  const daysLeft = Math.round((next - today) / DAY);
+
+  $("cycleInfo").innerHTML = `
+    <div class="stats">
+      <div class="stat"><b>${cycleDay}</b><small>Cycle day</small></div>
+      <div class="stat"><b>${daysLeft}</b><small>Days to next</small></div>
+      <div class="stat"><b>${fmt(next)}</b><small>Next period</small></div>
+    </div>
+    <p class="phase">${getPhase(cycleDay, length)}</p>
+    <p style="font-size:11px;margin-top:6px">This is an estimate only — every body is different 🌸</p>`;
+}
+
+$("saveBtn").addEventListener("click", () => {
+  const date = $("periodDate").value;
+  const length = Math.min(45, Math.max(20, parseInt($("cycleLength").value, 10) || 28));
+  if (!date) return;
+  store.set("periodStart", date);
+  store.set("cycleLength", length);
+  $("cycleLength").value = length;
+  renderCycle();
+});
+
+/* =========================================================
+   Water tracker 💧 (resets each day)
+   ========================================================= */
+const GLASSES = 8;
+const todayKey = new Date().toDateString();
+
+function getWater(){
+  const w = store.get("water", { day: todayKey, count: 0 });
+  return w.day === todayKey ? w.count : 0;
+}
+
+function renderWater(){
+  const count = getWater();
+  const wrap = $("glasses");
+  wrap.innerHTML = "";
+  for (let i = 0; i < GLASSES; i++){
+    const g = document.createElement("button");
+    g.className = "glass" + (i < count ? " full" : "");
+    g.textContent = "💧";
+    g.setAttribute("aria-label", `Glass ${i + 1}`);
+    g.addEventListener("click", () => {
+      store.set("water", { day: todayKey, count: i + 1 === count ? i : i + 1 });
+      renderWater();
+    });
+    wrap.appendChild(g);
+  }
+  $("waterText").textContent = count >= GLASSES
+    ? "All done! Proud of you 💗"
+    : `${count} / ${GLASSES} glasses`;
+}
+
+/* =========================================================
+   Breathing exercise 🌬  (in 4s · hold 4s · out 6s)
+   ========================================================= */
+let breathing = false, breathTimer = null;
+const STEPS = [
+  { text:"Breathe in",  scale:1,   ms:4000 },
+  { text:"Hold",        scale:1,   ms:4000 },
+  { text:"Breathe out", scale:.6,  ms:6000 }
+];
+
+function breathStep(i = 0){
+  if (!breathing) return;
+  const s = STEPS[i];
+  const el = $("breath");
+  el.textContent = s.text;
+  el.style.transitionDuration = s.ms + "ms";
+  el.style.transform = `scale(${s.scale})`;
+  breathTimer = setTimeout(() => breathStep((i + 1) % STEPS.length), s.ms);
+}
+
+$("breathBtn").addEventListener("click", () => {
+  breathing = !breathing;
+  $("breathBtn").textContent = breathing ? "Stop" : "Start 🌸";
+  if (breathing) breathStep();
+  else {
+    clearTimeout(breathTimer);
+    $("breath").textContent = "Ready?";
+    $("breath").style.transform = "scale(.6)";
+  }
+});
+
+/* =========================================================
+   Init
+   ========================================================= */
+(function init(){
+  if (userName) $("nameInput").value = userName;
+  updateGreeting();
+  setNight(store.get("night", false));
+  showMessage(pick(MESSAGES));
+
+  const start = store.get("periodStart");
+  if (start) $("periodDate").value = start;
+  $("cycleLength").value = store.get("cycleLength", 28);
+  $("periodDate").max = new Date().toISOString().split("T")[0];
+
+  renderCycle();
+  renderWater();
+})();
+</script>
 </body>
 </html>
